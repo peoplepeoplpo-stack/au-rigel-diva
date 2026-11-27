@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tune O Dentist — FKG UKR iMessage Chat AU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            iosBlue: '#0A84FF',
+            iosBlueLight: '#007AFF',
+            iosDarkBg: '#000000',
+            iosDarkBubble: '#262629',
+            iosLightBubble: '#E9E9EB',
+            iosDarkBar: 'rgba(28, 28, 30, 0.82)',
+            iosLightBar: 'rgba(249, 249, 249, 0.85)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      overscroll-behavior: none;
+    }
+
+    /* Custom Scrollbar for Chat Feed */
+    .chat-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(142, 142, 147, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Authentic iMessage Bubble Tails via SVG mask/pseudo-elements */
+    .bubble-out {
+      position: relative;
+      background-color: #0A84FF;
+      color: #FFFFFF;
+      border-radius: 18px;
+    }
+    html:not(.dark) .bubble-out {
+      background-color: #007AFF;
+    }
+
+    .bubble-out.has-tail {
+      border-bottom-right-radius: 4px;
+    }
+    .bubble-out.has-tail::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: -6px;
+      width: 12px;
+      height: 16px;
+      background-color: inherit;
+      clip-path: path("M 0 0 C 0 8 4 14 12 16 C 5 16 1 14 0 11 Z");
+    }
+
+    .bubble-in {
+      position: relative;
+      background-color: #262629;
+      color: #FFFFFF;
+      border-radius: 18px;
+    }
+    html:not(.dark) .bubble-in {
+      background-color: #E9E9EB;
+      color: #000000;
+    }
+
+    .bubble-in.has-tail {
+      border-bottom-left-radius: 4px;
+    }
+    .bubble-in.has-tail::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -6px;
+      width: 12px;
+      height: 16px;
+      background-color: inherit;
+      clip-path: path("M 12 0 C 12 8 8 14 0 16 C 7 16 11 14 12 11 Z");
+    }
+
+    /* Bubble Pop-in Spring Animation */
+    @keyframes bubblePop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.94);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-1px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-bubble {
+      animation: bubblePop 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Tapback Badge Pop Animation */
+    @keyframes tapbackPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-12deg);
+      }
+      70% {
+        transform: scale(1.15) rotate(4deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+    .animate-tapback {
+      animation: tapbackPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Typing Indicator 3-Dot Pulse */
+    @keyframes typingBounce {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+      }
+      30% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+    .typing-dot:nth-child(1) { animation: typingBounce 1.2s infinite 0s; }
+    .typing-dot:nth-child(2) { animation: typingBounce 1.2s infinite 0.2s; }
+    .typing-dot:nth-child(3) { animation: typingBounce 1.2s infinite 0.4s; }
+
+    /* Subtle pulse for tap hint */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .animate-gentle {
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+
+    /* Clean Screen-Record Mode Overrides */
+    body.record-mode #top-control-bar,
+    body.record-mode #side-drawer-panel,
+    body.record-mode #story-bottom-controls,
+    body.record-mode #desktop-frame-decor {
+      display: none !important;
+    }
+    body.record-mode #app-main {
+      padding: 0 !important;
+      justify-content: center !important;
+      align-items: center !important;
+      background: #000000 !important;
+    }
+    body.record-mode #iphone-shell {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    @media (min-width: 640px) {
+      body.record-mode #iphone-shell {
+        height: 94dvh !important;
+        max-height: 852px !important;
+        border-radius: 48px !important;
+        border: 6px solid #1f1f23 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 min-h-[100dvh] flex flex-col overflow-x-hidden">
+
+  <!-- Toast / Message Box (Replaces alert) -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- Floating Exit Pill for Clean Screen-Record Mode -->
+  <button id="exit-record-btn" onclick="toggleRecordMode(false)" class="hidden fixed top-4 right-4 z-[90] px-3.5 py-1.5 rounded-full bg-zinc-900/75 hover:bg-zinc-800 text-zinc-300 text-xs font-medium backdrop-blur-md border border-white/10 shadow-lg opacity-35 hover:opacity-100 transition-opacity flex items-center gap-1.5">
+    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+    Exit Record Mode (ESC)
+  </button>
+
+  <!-- TOP NAVIGATION / MODE CONTROL BAR -->
+  <header id="top-control-bar" class="w-full border-b border-zinc-200 dark:border-zinc-800/90 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl sticky top-0 z-40 px-3 sm:px-6 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Badge -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <!-- Tooth + Music Note Mini Icon -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-xs sm:text-sm tracking-tight text-zinc-900 dark:text-white">Tune O Dentist</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400">FKG UKR</span>
+          </div>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 hidden sm:block">Rigel &amp; Diva • Sem 5 Rom-Com Chat AU</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Pills -->
+      <nav class="flex items-center bg-zinc-200/80 dark:bg-zinc-800/90 p-1 rounded-xl text-xs font-medium">
+        <button onclick="switchMode('story')" id="tab-story" class="mode-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg transition-all bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-sm">
+          📖 Story AU
+        </button>
+        <button onclick="switchMode('ai')" id="tab-ai" class="mode-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
+          ✨ Live AI RP
+        </button>
+        <button onclick="switchMode('studio')" id="tab-studio" class="mode-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
+          🎬 AU Studio
+        </button>
+      </nav>
+
+      <!-- Utility Toggles: Sound, Theme, Clean Record -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleSound()" id="sound-toggle-btn" title="Toggle iMessage Sound" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 transition-colors">
+          <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Light / Dark iOS Mode" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button onclick="toggleRecordMode(true)" title="Clean Screen-Record Mode (TikTok/Reels)" class="px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="hidden md:inline">Record Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-2 sm:px-6 py-3 sm:py-6 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6">
+
+    <!-- LEFT / CENTER: AUTHENTIC iPHONE 15 PRO iMESSAGE VIEWPORT -->
+    <div class="flex flex-col items-center w-full max-w-[400px] shrink-0">
+      <div id="iphone-shell" class="w-full h-[78dvh] sm:h-[760px] max-h-[820px] bg-white dark:bg-black rounded-[42px] sm:rounded-[50px] border-[5px] border-zinc-300 dark:border-zinc-800 shadow-2xl shadow-black/40 flex flex-col overflow-hidden relative select-none transition-colors duration-300">
+
+        <!-- iOS Status Bar + Dynamic Island -->
+        <div class="pt-2.5 pb-1.5 px-6 flex items-center justify-between text-[12px] font-semibold tracking-tight text-black dark:text-white bg-iosLightBar dark:bg-iosDarkBar backdrop-blur-xl z-20 shrink-0">
+          <span id="ios-clock" class="w-12 text-left">16:42</span>
+
+          <!-- Dynamic Island Pill -->
+          <div class="w-24 h-6 bg-black rounded-full flex items-center justify-between px-2.5 border border-zinc-800/80 shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-indigo-950 border border-indigo-500/30"></span>
+            <span id="dynamic-island-indicator" class="text-[9px] font-medium text-emerald-400 tracking-wide opacity-0 transition-opacity">Tune O</span>
+          </div>
+
+          <!-- Signal, 5G, Battery -->
+          <div class="flex items-center gap-1.5 w-14 justify-end">
+            <svg class="w-3.5 h-3" viewBox="0 0 16 12" fill="currentColor">
+              <rect x="0" y="8" width="2.5" height="4" rx="0.8"/>
+              <rect x="4" y="6" width="2.5" height="6" rx="0.8"/>
+              <rect x="8" y="3" width="2.5" height="9" rx="0.8"/>
+              <rect x="12" y="0" width="2.5" height="12" rx="0.8"/>
+            </svg>
+            <span class="text-[10px] font-bold">5G</span>
+            <div class="w-5 h-2.5 rounded-[3px] border border-current p-[1px] flex items-center relative">
+              <div class="h-full w-[82%] bg-current rounded-[1.5px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- iOS iMessage Navigation Header -->
+        <div class="px-3 pb-2.5 pt-1 bg-iosLightBar dark:bg-iosDarkBar backdrop-blur-xl border-b border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between z-20 shrink-0">
+          <!-- Back Arrow + Unread Pill -->
+          <button onclick="restartCurrentView()" class="flex items-center text-iosBlueLight dark:text-iosBlue active:opacity-60 transition-opacity py-1 pr-2">
+            <svg class="w-6 h-6 -ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span id="unread-badge" class="text-xs font-medium bg-iosBlueLight dark:bg-iosBlue text-white rounded-full px-1.5 py-0.2 leading-tight">3</span>
+          </button>
+
+          <!-- Contact Avatar & Name -->
+          <div class="flex flex-col items-center justify-center flex-1 min-w-0 px-1">
+            <div id="contact-avatar" class="w-10 h-10 rounded-full flex items-center justify-center shadow-sm mb-0.5 overflow-hidden ring-1 ring-black/10 dark:ring-white/15">
+              <!-- Populated dynamically via SVG -->
+            </div>
+            <div class="flex items-center gap-0.5 max-w-full">
+              <span id="contact-name" class="text-[12px] font-semibold text-black dark:text-white truncate">Diva 🎤 (Tune O)</span>
+              <svg class="w-3 h-3 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+            <span id="contact-subtitle" class="text-[10px] text-zinc-500 dark:text-zinc-400 leading-none mt-0.5">FKG UKR '24 • Vocalist</span>
+          </div>
+
+          <!-- Salting Meter / FaceTime Icon -->
+          <div class="flex items-center justify-end min-w-[54px]">
+            <div id="salting-badge" title="Rigel's Salting Meter" class="px-2 py-1 rounded-full bg-amber-500/15 dark:bg-amber-500/20 border border-amber-500/30 flex items-center gap-1 transition-all duration-300">
+              <span class="text-[11px]">😳</span>
+              <span id="salting-score" class="text-[10px] font-bold text-amber-600 dark:text-amber-300">20%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Internal Thought / Subtext Banner (Subtle Rom-Com Flavor) -->
+        <div id="subtext-banner" class="hidden px-3 py-1.5 bg-zinc-100/95 dark:bg-zinc-900/95 border-b border-zinc-200/70 dark:border-zinc-800/80 text-[11px] text-zinc-600 dark:text-zinc-300 flex items-center gap-2 shrink-0 transition-all">
+          <span class="text-xs shrink-0">💭</span>
+          <span id="subtext-content" class="italic leading-snug line-clamp-2"></span>
+        </div>
+
+        <!-- CHAT FEED CONTAINER (Tap to Advance in Story Mode) -->
+        <div id="chat-feed" onclick="handleChatAreaTap(event)" class="flex-1 overflow-y-auto chat-scroll px-3.5 py-3 flex flex-col gap-1 bg-white dark:bg-black cursor-pointer relative">
+          <!-- Messages rendered here -->
+        </div>
+
+        <!-- Typing Indicator Row (Positioned cleanly at bottom of feed when active) -->
+        <div id="typing-container" class="hidden px-3.5 pb-1.5 pt-0.5 bg-white dark:bg-black shrink-0">
+          <div class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-[18px] rounded-bl-[4px] bg-iosLightBubble dark:bg-iosDarkBubble">
+            <span class="typing-dot w-2 h-2 rounded-full bg-zinc-500 dark:bg-zinc-400"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-zinc-500 dark:bg-zinc-400"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-zinc-500 dark:bg-zinc-400"></span>
+          </div>
+        </div>
+
+        <!-- Branching Choice Overlay (Story Mode Interactive Choices) -->
+        <div id="branch-choices-box" class="hidden px-3 py-2.5 bg-zinc-100/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-1.5 z-20 shrink-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center justify-between">
+            <span>Pilih Balasan Rigel:</span>
+            <span>😳 Salting Check</span>
+          </div>
+          <div id="branch-buttons" class="flex flex-col gap-1.5"></div>
+        </div>
+
+        <!-- BOTTOM iOS iMESSAGE INPUT BAR -->
+        <div class="px-3 pt-2 pb-4 bg-iosLightBar dark:bg-iosDarkBar backdrop-blur-xl border-t border-zinc-200/70 dark:border-zinc-800/70 flex items-end gap-2 z-20 shrink-0">
+          <!-- Plus (+) Attachment Button -->
+          <button type="button" onclick="triggerQuickReaction()" title="Send Quick Tapback" class="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0 mb-0.5 active:scale-90 transition-transform">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+
+          <!-- Pill Text Field -->
+          <form id="chat-input-form" onsubmit="handleUserSubmit(event)" class="flex-1 flex items-center bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700/90 rounded-[20px] pl-3.5 pr-1.5 py-1 min-h-[36px] transition-colors">
+            <input
+              id="message-input"
+              type="text"
+              autocomplete="off"
+              placeholder="iMessage"
+              class="w-full bg-transparent text-[14px] text-black dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none select-text"
+            />
+            <button
+              id="send-btn"
+              type="submit"
+              class="w-7 h-7 rounded-full bg-iosBlueLight dark:bg-iosBlue text-white flex items-center justify-center shrink-0 ml-1 active:scale-90 transition-all"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- iOS Home Indicator Bar -->
+        <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 rounded-full bg-black/25 dark:bg-white/30 pointer-events-none z-30"></div>
+      </div>
+
+      <!-- Quick Story Controls Directly Below Phone (Mobile & Desktop Friendly) -->
+      <div id="story-bottom-controls" class="w-full mt-3 flex items-center justify-between gap-2 px-1">
+        <button onclick="advanceStoryStep()" id="next-bubble-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-xs font-semibold shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-1.5">
+          <span>Tap / Next Chat</span>
+          <span class="text-[10px] opacity-80">(Space)</span>
+        </button>
+
+        <button onclick="toggleAutoPlay()" id="autoplay-btn" class="py-2.5 px-3.5 rounded-2xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition-colors flex items-center gap-1.5">
+          <span id="autoplay-icon">▶</span>
+          <span id="autoplay-label">Auto</span>
+        </button>
+
+        <button onclick="cycleSpeed()" id="speed-btn" class="py-2.5 px-3 rounded-2xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold transition-colors">
+          1x
+        </button>
+
+        <button onclick="restartCurrentView()" title="Restart" class="p-2.5 rounded-2xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE PANEL: EPISODE SELECTOR / LIVE AI ROLEPLAY / AU STUDIO -->
+    <aside id="side-drawer-panel" class="w-full max-w-[540px] flex-1 bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+
+      <!-- PANEL 1: STORY MODE -->
+      <div id="panel-story" class="space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Interactive Chat AU</span>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mt-0.5">FKG UKR: Tune O Dentist</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Ketua band perfeksionis yang gampang salting vs. vokalis extrovert yang hobi godain.</p>
+          </div>
+
+          <!-- POV Switcher -->
+          <div class="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl text-xs">
+            <button onclick="setPOV('rigel')" id="pov-rigel-btn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-blue-600 text-white shadow-sm transition-all">
+              POV: Rigel 🥁
+            </button>
+            <button onclick="setPOV('diva')" id="pov-diva-btn" class="px-2.5 py-1.5 rounded-lg font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+              POV: Diva 🎤
+            </button>
+          </div>
+        </div>
+
+        <!-- Episode Cards -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Pilih Episode</div>
+
+          <button onclick="loadEpisode(0)" id="ep-card-0" class="w-full text-left p-3.5 rounded-2xl border-2 border-blue-500 bg-blue-500/10 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-600 dark:text-blue-400">EPISODE 01</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Koridor Skill Lab</span>
+            </div>
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white mt-1">"Akustik Koridor &amp; Skill Lab"</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Rigel nungguin Diva kelar praktikum sambil sok-sokan alasan ngecek akustik koridor.</p>
+          </button>
+
+          <button onclick="loadEpisode(1)" id="ep-card-1" class="w-full text-left p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/40 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400">EPISODE 02</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Kopi Kantin FKG</span>
+            </div>
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white mt-1">"Tempo Chorus &amp; Kopi Kampus"</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Niat hati mau sok galak soal aransemen lagu Tune O, malah diajak ngopi berdua sebelum latihan.</p>
+          </button>
+
+          <button onclick="loadEpisode(2)" id="ep-card-2" class="w-full text-left p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/40 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400">EPISODE 03 • INTERACTIVE CHOICE</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">Salting Overdrive</span>
+            </div>
+            <h3 class="font-bold text-sm text-zinc-900 dark:text-white mt-1">"Salah Kirim &amp; Anak Tune O"</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Ada animasi ngetik-hapus-ngetik lagi + pilihan dialog yang nentuin tingkat salting Rigel!</p>
+          </button>
+        </div>
+
+        <!-- Character Lore Quick Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3 rounded-2xl bg-zinc-100/80 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-700/50">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-base">🥁</span>
+              <span class="font-bold text-xs text-zinc-900 dark:text-white">Rigel (Sem 5 • Ketua)</span>
+            </div>
+            <p class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Founder Tune O Dentist. Ambis &amp; egonya selangit depan anak band, tapi langsung kaku &amp; ngeles kalau digodain Diva.
+            </p>
+          </div>
+          <div class="p-3 rounded-2xl bg-zinc-100/80 dark:bg-zinc-800/60 border border-zinc-200/70 dark:border-zinc-700/50">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-base">🎤</span>
+              <span class="font-bold text-xs text-zinc-900 dark:text-white">Diva (Sem 5 • Vocalist)</span>
+            </div>
+            <p class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Extrovert, supel, temennya di mana-mana. Udah hafal 2 tahun sifat gengsian Rigel dan suka mancing reaksinya.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: LIVE AI ROLEPLAY MODE (GEMINI API) -->
+      <div id="panel-ai" class="hidden space-y-4">
+        <div class="border-b border-zinc-200 dark:border-zinc-800 pb-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Gemini Live Roleplay</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-medium">In-Character Guardrail Active</span>
+          </div>
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-white mt-0.5">Chat Langsung di Semesta FKG UKR</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Pilih peranmu. AI bakal bales pakai gaya chat natural beberapa bubble + reaksi Tapback!</p>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Kamu main sebagai siapa?</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="setAIRole('rigel')" id="ai-role-rigel" class="p-3 rounded-2xl border-2 border-blue-500 bg-blue-500/10 text-left transition-all">
+              <div class="font-bold text-xs text-zinc-900 dark:text-white">🥁 Jadi Rigel</div>
+              <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">AI jadi Diva (Vokalis)</div>
+            </button>
+            <button onclick="setAIRole('diva')" id="ai-role-diva" class="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-left transition-all">
+              <div class="font-bold text-xs text-zinc-900 dark:text-white">🎤 Jadi Diva</div>
+              <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">AI jadi Rigel (Ketua Salting)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Scenario Starters -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Pemantik Obrolan Cepat (Klik buat kirim):</label>
+          <div id="ai-prompts-list" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically based on selected role -->
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800/70 text-[11px] text-zinc-600 dark:text-zinc-400 space-y-1">
+          <div class="font-semibold text-zinc-800 dark:text-zinc-200">💡 Tips Roleplay:</div>
+          <p>• Kalau jadi <b>Diva</b>, coba puji permainan drum Rigel atau godain sikap kaku dia—lihat gimana dia ngeles!</p>
+          <p>• Kalau jadi <b>Rigel</b>, coba sok tegas bahas jadwal latihan Tune O atau tanyain kelar skill lab jam berapa.</p>
+        </div>
+      </div>
+
+      <!-- PANEL 3: AU STUDIO & SCREEN-RECORD EDITOR -->
+      <div id="panel-studio" class="hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Creator Studio</span>
+            <h2 class="text-lg font-bold text-zinc-900 dark:text-white mt-0.5">Custom Chat AU Builder</h2>
+          </div>
+          <button onclick="toggleRecordMode(true)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-md shadow-rose-600/20 flex items-center gap-1.5">
+            <span>🎥</span>
+            <span>Clean Record</span>
+          </button>
+        </div>
+
+        <!-- Contact Header Customization -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1">Nama Kontak Header</label>
+            <input id="studio-contact-name" type="text" value="Diva 🎤 (Tune O)" oninput="updateStudioHeader()" class="w-full px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1">Subtitle Kontak</label>
+            <input id="studio-contact-sub" type="text" value="FKG UKR '24 • Vocalist" oninput="updateStudioHeader()" class="w-full px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- Add Bubble Form -->
+        <div class="p-3 rounded-2xl bg-zinc-100/90 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700/70 space-y-2.5">
+          <div class="text-xs font-bold text-zinc-800 dark:text-zinc-200">+ Tambah Bubble Chat</div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="studio-sender" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-900 dark:text-white">
+              <option value="rigel">Rigel (Kanan / Biru)</option>
+              <option value="diva">Diva (Kiri / Abu-abu)</option>
+            </select>
+            <select id="studio-reaction" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-900 dark:text-white">
+              <option value="">Tanpa Tapback</option>
+              <option value="❤️">Tapback ❤️</option>
+              <option value="😂">Tapback 😂</option>
+              <option value="‼️">Tapback ‼️</option>
+              <option value="👍">Tapback 👍</option>
+              <option value="❓">Tapback ❓</option>
+            </select>
+          </div>
+          <input id="studio-text" type="text" placeholder="Ketik isi chat AU..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500">
+          <input id="studio-fakeout" type="text" placeholder="Opsional: Teks yang diketik lalu dihapus dulu (Fake-out)..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-[11px] text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-blue-500">
+          <div class="flex gap-2">
+            <button onclick="addStudioMessage()" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors">
+              Tambah ke Script
+            </button>
+            <button onclick="playStudioScript()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+              ▶ Play Script
+            </button>
+          </div>
+        </div>
+
+        <!-- Script List -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-600 dark:text-zinc-300">Daftar Bubble (<span id="studio-count">0</span>)</span>
+            <div class="flex gap-2">
+              <button onclick="exportStudioJSON()" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">Copy JSON</button>
+              <button onclick="clearStudioMessages()" class="text-[11px] font-semibold text-rose-500 hover:underline">Reset</button>
+            </div>
+          </div>
+          <div id="studio-list" class="max-h-48 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SYNTHESIZER (iMessage Swoosh & Receive Pop - Zero External URLs)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSendSound() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.11);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      } catch (e) {}
+    }
+
+    function playReceiveSound() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.09);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } catch (e) {}
+    }
+
+    function playTapbackSound() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(740, now);
+        osc.frequency.exponentialRampToValueAtTime(1150, now + 0.07);
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      showToast(soundEnabled ? '🔊 Efek suara iMessage aktif' : '🔇 Suara dimatikan');
+    }
+
+    // =========================================================================
+    // 2. THEME, CLOCK & SCREEN-RECORD MODE
+    // =========================================================================
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      renderAllMessages();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('ios-clock').textContent = `${hrs}:${mins}`;
+    }
+    setInterval(updateClock, 15000);
+    updateClock();
+
+    let isRecordMode = false;
+    function toggleRecordMode(enable) {
+      isRecordMode = enable;
+      document.body.classList.toggle('record-mode', enable);
+      document.getElementById('exit-record-btn').classList.toggle('hidden', !enable);
+      if (enable) {
+        showToast('🎥 Clean Record Mode — Tekan ESC atau tap tombol kanan atas untuk keluar');
+      }
+    }
+
+    // =========================================================================
+    // 3. CUSTOM SVG AVATARS & CHARACTER METADATA
+    // =========================================================================
+    const AVATARS = {
+      diva: `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <defs>
+            <linearGradient id="divaGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF5E8E"/>
+              <stop offset="100%" stop-color="#FF9A5A"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" fill="url(#divaGrad)"/>
+          <circle cx="40" cy="31" r="14" fill="#FFF" fill-opacity="0.92"/>
+          <path d="M18 68 C18 52 62 52 62 68" fill="#FFF" fill-opacity="0.92"/>
+          <text x="58" y="25" font-size="16">🎤</text>
+        </svg>`,
+      rigel: `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <defs>
+            <linearGradient id="rigelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0A84FF"/>
+              <stop offset="100%" stop-color="#3B389C"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" fill="url(#rigelGrad)"/>
+          <circle cx="40" cy="31" r="14" fill="#FFF" fill-opacity="0.92"/>
+          <path d="M18 68 C18 52 62 52 62 68" fill="#FFF" fill-opacity="0.92"/>
+          <text x="56" y="25" font-size="16">🥁</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 4. STORY MODE DATA (3 AUTHENTIC FKG UKR ROM-COM EPISODES)
+    // =========================================================================
+    const EPISODES = [
+      {
+        id: 0,
+        title: "Akustik Koridor & Skill Lab",
+        timestamp: "Today 16:38",
+        initialSalting: 20,
+        steps: [
+          {
+            sender: "rigel",
+            text: "Div, kelompok skill lab lo udah kelar?",
+            subtext: "Rigel berdiri di ujung koridor Lab Pre-Klinik sambil muter-muter stik drum, pura-pura sibuk.",
+            saltingDelta: 0
+          },
+          {
+            sender: "rigel",
+            text: "Anak-anak Tune O nanyain jadwal cek sound buat acara kampus minggu depan.",
+            receipt: "Read 16:39",
+            saltingDelta: 0
+          },
+          {
+            sender: "diva",
+            text: "Baru banget kelar Gel! Gila tangan gue pegel banget abis waxing gigi molar 😩",
+            reaction: "😂",
+            saltingDelta: 5
+          },
+          {
+            sender: "diva",
+            text: "Eh bentar, itu di ujung koridor lab bukannya lo ya??",
+            saltingDelta: 25
+          },
+          {
+            sender: "diva",
+            text: "Ngapain lo berdiri deket loker kelompok B? Jadwal lo kan tadi pagi wkwkwk",
+            subtext: "Jantung Rigel langsung salto. Dia buru-buru benerin kerah jas labnya yang padahal udah dilepas.",
+            saltingDelta: 30
+          },
+          {
+            sender: "rigel",
+            fakeOut: "Gue nungguin lo keluar biar bisa bareng ke studio...",
+            text: "Hah? E-enggak, gue nggak nungguin lo kok.",
+            saltingDelta: 15
+          },
+          {
+            sender: "rigel",
+            text: "Kebetulan aja lewat sini... iya, ngecek akustik koridor. Siapa tau Tune O bisa bikin konten akustikan di sini.",
+            receipt: "Read 16:41",
+            saltingDelta: 5
+          },
+          {
+            sender: "diva",
+            text: "Ngecek akustik koridor FKG yang bau eugenol sama gips??? 😭😭",
+            reaction: "‼️",
+            saltingDelta: 0
+          },
+          {
+            sender: "diva",
+            text: "Alasan lo makin hari makin absurd deh Pak Ketua. Udah ayo ke basecamp, gue traktir es teh manis biar nggak nge-lag!",
+            subtext: "Rigel nutupin mukanya yang memerah pakai buku catatan praktikum. 'Oke. Tapi gue yang bayar.'",
+            saltingDelta: 0
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "Tempo Chorus & Kopi Kampus",
+        timestamp: "Yesterday 14:15",
+        initialSalting: 15,
+        steps: [
+          {
+            sender: "rigel",
+            text: "Div, rekaman latihan semalam udah gue dengerin ulang.",
+            subtext: "Mode Ketua Perfeksionis ON. Rigel ngetik dengan ekspresi paling serius se-FKG UKR.",
+            saltingDelta: 0
+          },
+          {
+            sender: "rigel",
+            text: "Arranger bagian chorus-nya harus lebih nendang. Tempo bakal gue naikin 4 BPM biar panggung pecah.",
+            receipt: "Read 14:16",
+            saltingDelta: 0
+          },
+          {
+            sender: "diva",
+            text: "Siap Pak Ketua Tune O yang paling ambis 🫡",
+            reaction: "👍",
+            saltingDelta: 5
+          },
+          {
+            sender: "diva",
+            text: "Tapi nada tinggi gue di bridge aman kan kemarin? Kemarin tenggorokan gue agak kering abis presentasi tutorial.",
+            saltingDelta: 10
+          },
+          {
+            sender: "rigel",
+            text: "Aman banget. Malah suara lo pas masuk chorus kemarin gila sih, bikin satu studio merinding.",
+            subtext: "WAIT. KECEPLOSAN MUJI.",
+            saltingDelta: 35
+          },
+          {
+            sender: "rigel",
+            fakeOut: "Maksud gue suara lo emang paling cocok buat karakter lagu ini...",
+            text: "Maksud gue... secara teknis. Resonansinya pas sama frekuensi snare gue. Iya, teknis.",
+            receipt: "Read 14:18",
+            saltingDelta: 20
+          },
+          {
+            sender: "diva",
+            text: "Cieee muji tapi gengsi amat sih Gel wkwkwk 😂",
+            reaction: "❤️",
+            saltingDelta: 15
+          },
+          {
+            sender: "diva",
+            text: "Gue lagi di kantin nih beli es kopi susu. Lo mau nitip nggak sebelum kita ke studio? Gue beliin dua sekalian.",
+            subtext: "Rigel langsung berdiri dari kursi perpustakaan padahal belum bales chat-nya.",
+            saltingDelta: 0
+          },
+          {
+            sender: "rigel",
+            text: "Nggak usah nitip. Gue otw kantin sekarang. Biar gue yang bawain.",
+            receipt: "Delivered",
+            saltingDelta: 0
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Salah Kirim & Anak Tune O",
+        timestamp: "Today 19:05",
+        initialSalting: 30,
+        steps: [
+          {
+            sender: "diva",
+            text: "Gel jujur deh sama gue wkwk",
+            subtext: "Baru kelar latihan band di basecamp Tune O. Rigel lagi minum air mineral 1,5 liter sendirian.",
+            saltingDelta: 10
+          },
+          {
+            sender: "diva",
+            text: "Tadi pas latihan lagu kedua, lo kok tiba-tiba salah ketukan pas gue nengok ke arah drum?",
+            saltingDelta: 25
+          },
+          {
+            sender: "diva",
+            text: "Jarang-jarang loh seorang Rigel founder Tune O bisa miss beat gitu 👀",
+            subtext: "Rigel tersedak air putih. Gimana mau bilang kalau Diva senyum pas nyanyi lirik reff?!",
+            saltingDelta: 20
+          },
+          {
+            type: "choice",
+            prompt: "Rigel panik! Pilih jurus ngeles yang bakal dia kirim ke Diva:",
+            choices: [
+              {
+                label: "🥁 Alasan Teknis Drum (Sok Pro)",
+                reply: "Stik drum gue licin tadi kena keringet. Lagian cymbal-nya agak geser dikit, bukan gara-gara lo nengok.",
+                saltingAdd: 10,
+                divaReaction: "😂",
+                divaFollowUp: "Halahhh padahal gue belum bilang gara-gara gue nengok loh! Ketauan banget paniknya Pak Ketua 😭"
+              },
+              {
+                label: "🦷 Alasan Praktikum FKG (Ngaco)",
+                reply: "Tangan kanan gue masih kram abis nyetak alginate tadi siang. Refleks ototnya belum balik 100%.",
+                saltingAdd: 15,
+                divaReaction: "‼️",
+                divaFollowUp: "Nyampur alginate cuma 45 detik Gel, masa kramnya sampe malem?! Ngelesnya makin kreatif ya sekarang wkwk"
+              },
+              {
+                label: "😳 Jujur Dikit Tapi Tetep Gengsi",
+                reply: "Ya... lo nyanyinya terlalu mendalami peran tadi. Gue jadi kehilangan fokus tempo. Udah jangan dibahas.",
+                saltingAdd: 25,
+                divaReaction: "❤️",
+                divaFollowUp: "Ehhh?! Bentar kok gue yang jadi ikut salting baca balesan lo sih Gel 😳 Besok latihan lagi ya, gue janji nggak nengok!"
+              }
+            ]
+          },
+          {
+            sender: "rigel",
+            text: "Besok jam kosong abis tutorial gue tunggu di basecamp. Jangan telat, Div.",
+            receipt: "Read 19:10",
+            subtext: "Ego kembali terpasang rapi, walau senyumnya nggak ilang-ilang sampai besok pagi.",
+            saltingDelta: 0
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. APPLICATION STATE
+    // =========================================================================
+    let currentMode = 'story'; // 'story' | 'ai' | 'studio'
+    let pov = 'rigel'; // 'rigel' (Rigel is user/blue) | 'diva' (Diva is user/blue)
+    let currentEpIndex = 0;
+    let currentStepIndex = 0;
+    let renderedMessages = [];
+    let isTyping = false;
+    let awaitingChoice = false;
+    let saltingScore = 20;
+
+    // Autoplay state
+    let autoPlayActive = false;
+    let autoPlayTimer = null;
+    let speedMultiplier = 1; // 1 or 1.5
+
+    // AI Roleplay state
+    let aiUserRole = 'rigel'; // user plays 'rigel' or 'diva'
+    let aiHistory = [];
+
+    // Studio state
+    let studioMessages = [
+      { sender: 'diva', text: 'Gel, nanti abis praktikum langsung ke studio Tune O?', reaction: '', fakeOut: '' },
+      { sender: 'rigel', text: 'Iya, gue udah di sana dari tadi. Bawa partitur vokal lo ya.', reaction: '👍', fakeOut: 'Gue udah nungguin lo dari setengah jam lalu...' },
+      { sender: 'diva', text: 'Siappp Pak Ketua! Otw nih 🏃‍♀️💨', reaction: '❤️', fakeOut: '' }
+    ];
+
+    // =========================================================================
+    // 6. UI RENDERING HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2 rounded-full bg-zinc-900/90 dark:bg-zinc-800/95 text-white text-xs font-medium shadow-xl border border-white/10 backdrop-blur-md animate-bubble';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function updateSaltingMeter(newScore) {
+      saltingScore = Math.max(0, Math.min(100, newScore));
+      const scoreEl = document.getElementById('salting-score');
+      const badgeEl = document.getElementById('salting-badge');
+      scoreEl.textContent = `${saltingScore}%`;
+
+      if (saltingScore >= 75) {
+        badgeEl.className = 'px-2 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center gap-1 transition-all duration-300 scale-105';
+        scoreEl.className = 'text-[10px] font-bold text-rose-600 dark:text-rose-300';
+      } else if (saltingScore >= 45) {
+        badgeEl.className = 'px-2 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center gap-1 transition-all duration-300';
+        scoreEl.className = 'text-[10px] font-bold text-amber-600 dark:text-amber-300';
+      } else {
+        badgeEl.className = 'px-2 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center gap-1 transition-all duration-300';
+        scoreEl.className = 'text-[10px] font-bold text-blue-600 dark:text-blue-300';
+      }
+    }
+
+    function updateHeaderIdentity() {
+      const avatarEl = document.getElementById('contact-avatar');
+      const nameEl = document.getElementById('contact-name');
+      const subEl = document.getElementById('contact-subtitle');
+      const inputEl = document.getElementById('message-input');
+
+      if (currentMode === 'studio') {
+        const customName = document.getElementById('studio-contact-name').value || 'Diva 🎤 (Tune O)';
+        const customSub = document.getElementById('studio-contact-sub').value || "FKG UKR '24 • Vocalist";
+        avatarEl.innerHTML = AVATARS.diva;
+        nameEl.textContent = customName;
+        subEl.textContent = customSub;
+        inputEl.placeholder = 'iMessage';
+        return;
+      }
+
+      const activeUser = currentMode === 'ai' ? aiUserRole : pov;
+      if (activeUser === 'rigel') {
+        avatarEl.innerHTML = AVATARS.diva;
+        nameEl.textContent = 'Diva 🎤 (Tune O)';
+        subEl.textContent = "FKG UKR '24 • Vocalist";
+        inputEl.placeholder = currentMode === 'ai' ? 'Ketik sebagai Rigel...' : 'iMessage';
+      } else {
+        avatarEl.innerHTML = AVATARS.rigel;
+        nameEl.textContent = 'Rigel 🥁 (Ketua Tune O)';
+        subEl.textContent = "FKG UKR '24 • Drummer";
+        inputEl.placeholder = currentMode === 'ai' ? 'Ketik sebagai Diva...' : 'iMessage';
+      }
+    }
+
+    function setSubtext(text) {
+      const banner = document.getElementById('subtext-banner');
+      const content = document.getElementById('subtext-content');
+      if (text) {
+        content.textContent = text;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderAllMessages() {
+      const feed = document.getElementById('chat-feed');
+      feed.innerHTML = '';
+
+      // Timestamp header
+      const ts = currentMode === 'story' ? EPISODES[currentEpIndex].timestamp : 'Today 16:42';
+      const tsDiv = document.createElement('div');
+      tsDiv.className = 'text-center text-[11px] font-medium text-zinc-400 dark:text-zinc-500 my-2 select-none';
+      tsDiv.textContent = ts;
+      feed.appendChild(tsDiv);
+
+      const activeUser = currentMode === 'ai' ? aiUserRole : (currentMode === 'studio' ? 'rigel' : pov);
+
+      renderedMessages.forEach((msg, idx) => {
+        const isOutgoing = msg.sender === activeUser;
+        const nextMsg = renderedMessages[idx + 1];
+        const prevMsg = renderedMessages[idx - 1];
+        const isLastInGroup = !nextMsg || nextMsg.sender !== msg.sender;
+        const isFirstInGroup = !prevMsg || prevMsg.sender !== msg.sender;
+
+        const row = document.createElement('div');
+        row.className = `flex flex-col ${isOutgoing ? 'items-end' : 'items-start'} ${isFirstInGroup ? 'mt-2' : 'mt-0.5'} ${msg.reaction ? 'pt-2.5' : ''}`;
+
+        const bubbleWrapper = document.createElement('div');
+        bubbleWrapper.className = `relative max-w-[78%] group ${idx === renderedMessages.length - 1 ? 'animate-bubble' : ''}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = `${isOutgoing ? 'bubble-out' : 'bubble-in'} ${isLastInGroup ? 'has-tail' : ''} px-3.5 py-2 text-[14.5px] leading-[1.35] break-words shadow-xs`;
+        bubble.textContent = msg.text;
+
+        // Tapback Reaction Badge
+        if (msg.reaction) {
+          const badge = document.createElement('div');
+          badge.className = `animate-tapback absolute -top-3.5 ${isOutgoing ? '-left-2.5' : '-right-2.5'} w-6 h-6 rounded-full bg-zinc-800 dark:bg-zinc-700 border-2 border-white dark:border-black flex items-center justify-center text-[12px] shadow-md z-10`;
+          badge.textContent = msg.reaction;
+          bubbleWrapper.appendChild(badge);
+        }
+
+        // Double-click any bubble to toggle a Tapback reaction
+        bubbleWrapper.ondblclick = (e) => {
+          e.stopPropagation();
+          const reactions = ['❤️', '😂', '‼️', '👍', ''];
+          const nextIdx = (reactions.indexOf(msg.reaction || '') + 1) % reactions.length;
+          msg.reaction = reactions[nextIdx];
+          if (msg.reaction) playTapbackSound();
+          renderAllMessages();
+        };
+
+        bubbleWrapper.appendChild(bubble);
+        row.appendChild(bubbleWrapper);
+
+        // Delivered / Read Receipt on last outgoing message
+        if (isOutgoing && isLastInGroup && msg.receipt) {
+          const receiptEl = document.createElement('div');
+          receiptEl.className = 'text-[10px] font-medium text-zinc-400 dark:text-zinc-500 mt-1 mr-1';
+          receiptEl.textContent = msg.receipt;
+          row.appendChild(receiptEl);
+        }
+
+        feed.appendChild(row);
+      });
+
+      // Story Mode Interactive Tap Hint at bottom if more steps exist
+      if (currentMode === 'story' && !isTyping && !awaitingChoice) {
+        const ep = EPISODES[currentEpIndex];
+        if (currentStepIndex < ep.steps.length) {
+          const hint = document.createElement('div');
+          hint.className = 'text-center text-[11px] text-zinc-400 dark:text-zinc-500 mt-4 mb-2 animate-gentle';
+          hint.textContent = 'Tap layar chat untuk lanjut...';
+          feed.appendChild(hint);
+        } else {
+          const endPill = document.createElement('div');
+          endPill.className = 'mx-auto mt-4 mb-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500 dark:text-zinc-400';
+          endPill.textContent = `✨ Akhir Episode ${currentEpIndex + 1} • Salting Rigel: ${saltingScore}%`;
+          feed.appendChild(endPill);
+        }
+      }
+
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function showTyping(show) {
+      isTyping = show;
+      const container = document.getElementById('typing-container');
+      container.classList.toggle('hidden', !show);
+      const feed = document.getElementById('chat-feed');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    // =========================================================================
+    // 7. STORY MODE ENGINE (With Fake-Out Typing & Branching Choices)
+    // =========================================================================
+    function loadEpisode(index) {
+      stopAutoPlay();
+      currentEpIndex = index;
+      currentStepIndex = 0;
+      renderedMessages = [];
+      isTyping = false;
+      awaitingChoice = false;
+      document.getElementById('branch-choices-box').classList.add('hidden');
+      showTyping(false);
+
+      const ep = EPISODES[index];
+      updateSaltingMeter(ep.initialSalting);
+      setSubtext(null);
+      updateHeaderIdentity();
+
+      // Update Episode Card Highlights
+      [0, 1, 2].forEach(i => {
+        const card = document.getElementById(`ep-card-${i}`);
+        if (i === index) {
+          card.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-500 bg-blue-500/10 transition-all';
+        } else {
+          card.className = 'w-full text-left p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/40 transition-all';
+        }
+      });
+
+      renderAllMessages();
+      // Automatically show first message smoothly
+      setTimeout(() => advanceStoryStep(), 250);
+    }
+
+    function handleChatAreaTap(e) {
+      if (currentMode !== 'story') return;
+      if (e.target.closest('button')) return;
+      advanceStoryStep();
+    }
+
+    async function advanceStoryStep() {
+      if (currentMode !== 'story' || isTyping || awaitingChoice) return;
+
+      const ep = EPISODES[currentEpIndex];
+      if (currentStepIndex >= ep.steps.length) {
+        stopAutoPlay();
+        showToast('Episode selesai! Pilih episode berikutnya atau mainkan Live AI RP.');
+        return;
+      }
+
+      const step = ep.steps[currentStepIndex];
+
+      // Handle Interactive Branching Choice
+      if (step.type === 'choice') {
+        stopAutoPlay();
+        awaitingChoice = true;
+        renderBranchChoices(step);
+        return;
+      }
+
+      const activeUser = pov;
+      const isIncoming = step.sender !== activeUser;
+
+      // Fake-Out Typing Animation (Rigel types an overthinking message, deletes it, then sends stiff reply)
+      if (step.fakeOut && step.sender === activeUser) {
+        isTyping = true;
+        const inputEl = document.getElementById('message-input');
+        const fullFake = step.fakeOut;
+        for (let i = 1; i <= fullFake.length; i++) {
+          inputEl.value = fullFake.slice(0, i);
+          await sleep(24 / speedMultiplier);
+        }
+        await sleep(550 / speedMultiplier);
+        for (let i = fullFake.length; i >= 0; i -= 2) {
+          inputEl.value = fullFake.slice(0, Math.max(0, i));
+          await sleep(14 / speedMultiplier);
+        }
+        inputEl.value = '';
+        await sleep(260 / speedMultiplier);
+        isTyping = false;
+      }
+
+      // Show typing indicator for incoming messages
+      if (isIncoming) {
+        showTyping(true);
+        const delay = Math.min(1300, Math.max(550, step.text.length * 16)) / speedMultiplier;
+        await sleep(delay);
+        showTyping(false);
+        playReceiveSound();
+      } else {
+        playSendSound();
+      }
+
+      if (step.subtext) setSubtext(step.subtext);
+      if (step.saltingDelta) updateSaltingMeter(saltingScore + step.saltingDelta);
+
+      renderedMessages.push({
+        sender: step.sender,
+        text: step.text,
+        reaction: step.reaction || '',
+        receipt: step.receipt || ''
+      });
+
+      currentStepIndex++;
+      renderAllMessages();
+
+      if (autoPlayActive && currentStepIndex < ep.steps.length) {
+        scheduleNextAutoPlay();
+      } else if (currentStepIndex >= ep.steps.length) {
+        stopAutoPlay();
+      }
+    }
+
+    function renderBranchChoices(step) {
+      const box = document.getElementById('branch-choices-box');
+      const btnContainer = document.getElementById('branch-buttons');
+      btnContainer.innerHTML = '';
+
+      step.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-900 dark:text-zinc-100 transition-all active:scale-[0.99]';
+        btn.textContent = choice.label;
+        btn.onclick = async () => {
+          box.classList.add('hidden');
+          awaitingChoice = false;
+          currentStepIndex++;
+
+          // Send Rigel's chosen reply
+          playSendSound();
+          updateSaltingMeter(saltingScore + choice.saltingAdd);
+          renderedMessages.push({
+            sender: 'rigel',
+            text: choice.reply,
+            receipt: 'Read'
+          });
+          renderAllMessages();
+
+          // Diva reacts & replies
+          await sleep(500);
+          if (choice.divaReaction) {
+            playTapbackSound();
+            renderedMessages[renderedMessages.length - 1].reaction = choice.divaReaction;
+            renderAllMessages();
+          }
+
+          showTyping(true);
+          await sleep(1100);
+          showTyping(false);
+          playReceiveSound();
+          renderedMessages.push({
+            sender: 'diva',
+            text: choice.divaFollowUp
+          });
+          renderAllMessages();
+        };
+        btnContainer.appendChild(btn);
+      });
+
+      box.classList.remove('hidden');
+      const feed = document.getElementById('chat-feed');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function setPOV(newPov) {
+      pov = newPov;
+      document.getElementById('pov-rigel-btn').className = pov === 'rigel'
+        ? 'px-2.5 py-1.5 rounded-lg font-semibold bg-blue-600 text-white shadow-sm transition-all'
+        : 'px-2.5 py-1.5 rounded-lg font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all';
+      document.getElementById('pov-diva-btn').className = pov === 'diva'
+        ? 'px-2.5 py-1.5 rounded-lg font-semibold bg-blue-600 text-white shadow-sm transition-all'
+        : 'px-2.5 py-1.5 rounded-lg font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all';
+
+      updateHeaderIdentity();
+      renderAllMessages();
+    }
+
+    // AutoPlay Controls
+    function toggleAutoPlay() {
+      if (autoPlayActive) {
+        stopAutoPlay();
+      } else {
+        autoPlayActive = true;
+        document.getElementById('autoplay-icon').textContent = '⏸';
+        document.getElementById('autoplay-label').textContent = 'Pause';
+        document.getElementById('autoplay-btn').classList.add('ring-2', 'ring-blue-500');
+        advanceStoryStep();
+      }
+    }
+
+    function stopAutoPlay() {
+      autoPlayActive = false;
+      clearTimeout(autoPlayTimer);
+      document.getElementById('autoplay-icon').textContent = '▶';
+      document.getElementById('autoplay-label').textContent = 'Auto';
+      document.getElementById('autoplay-btn').classList.remove('ring-2', 'ring-blue-500');
+    }
+
+    function scheduleNextAutoPlay() {
+      clearTimeout(autoPlayTimer);
+      autoPlayTimer = setTimeout(() => {
+        if (autoPlayActive) advanceStoryStep();
+      }, 1150 / speedMultiplier);
+    }
+
+    function cycleSpeed() {
+      speedMultiplier = speedMultiplier === 1 ? 1.5 : 1;
+      document.getElementById('speed-btn').textContent = `${speedMultiplier}x`;
+    }
+
+    // =========================================================================
+    // 8. LIVE AI ROLEPLAY MODE (GEMINI API WITH METAPROMPT GUARDRAILS)
+    // =========================================================================
+    const AI_STARTER_PROMPTS = {
+      rigel: [
+        "Div, kelar skill lab jam berapa? Latihan Tune O dimajuin.",
+        "Tadi suara lo pas reff udah pas, tapi tempo bridge jangan buru-buru.",
+        "Lo masih di kampus? Gue kebetulan lewat depan lab."
+      ],
+      diva: [
+        "Gel, tangan gue pegel banget abis waxing molar 😩",
+        "Eh Pak Ketua, tadi pas latihan lo salah ketukan kenapa hayo?",
+        "Gue lagi beli es kopi kantin nih, lo mau nitip nggak?"
+      ]
+    };
+
+    function setAIRole(role) {
+      aiUserRole = role;
+      document.getElementById('ai-role-rigel').className = role === 'rigel'
+        ? 'p-3 rounded-2xl border-2 border-blue-500 bg-blue-500/10 text-left transition-all'
+        : 'p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-left transition-all';
+      document.getElementById('ai-role-diva').className = role === 'diva'
+        ? 'p-3 rounded-2xl border-2 border-blue-500 bg-blue-500/10 text-left transition-all'
+        : 'p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-left transition-all';
+
+      renderAIPromptChips();
+      resetAIChat();
+    }
+
+    function renderAIPromptChips() {
+      const container = document.getElementById('ai-prompts-list');
+      container.innerHTML = '';
+      AI_STARTER_PROMPTS[aiUserRole].forEach(promptText => {
+        const btn = document.createElement('button');
+        btn.className = 'text-left text-[11px] px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 transition-colors';
+        btn.textContent = `"${promptText}"`;
+        btn.onclick = () => sendAIMessage(promptText);
+        container.appendChild(btn);
+      });
+    }
+
+    function resetAIChat() {
+      aiHistory = [];
+      renderedMessages = [];
+      updateSaltingMeter(25);
+      updateHeaderIdentity();
+
+      if (aiUserRole === 'rigel') {
+        setSubtext("Mode Live AI: Kamu jadi Rigel (Ketua Tune O). Coba chat Diva!");
+        renderedMessages.push({
+          sender: 'diva',
+          text: 'Woi Pak Ketua Tune O! Baru kelar kelas atau masih di lab nih? 🎤'
+        });
+      } else {
+        setSubtext("Mode Live AI: Kamu jadi Diva (Vokalis Tune O). Godain Rigel biar salting!");
+        renderedMessages.push({
+          sender: 'rigel',
+          text: 'Div, jadwal praktikum lo hari ini kelar jam berapa? Gue lagi di studio ngecek setlist.'
+        });
+      }
+      renderAllMessages();
+    }
+
+    async function handleUserSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('message-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      if (currentMode === 'story') {
+        // Allow user to inject a custom bubble in Story Mode too!
+        inputEl.value = '';
+        playSendSound();
+        renderedMessages.push({ sender: pov, text, receipt: 'Delivered' });
+        renderAllMessages();
+        return;
+      }
+
+      if (currentMode === 'studio') {
+        inputEl.value = '';
+        studioMessages.push({ sender: 'rigel', text, reaction: '', fakeOut: '' });
+        renderStudioList();
+        playStudioScript();
+        return;
+      }
+
+      if (currentMode === 'ai') {
+        inputEl.value = '';
+        await sendAIMessage(text);
+      }
+    }
+
+    async function sendAIMessage(userText) {
+      if (isTyping) return;
+
+      playSendSound();
+      renderedMessages.push({
+        sender: aiUserRole,
+        text: userText,
+        receipt: 'Delivered'
+      });
+      renderAllMessages();
+
+      aiHistory.push({ role: 'user', parts: [{ text: userText }] });
+      showTyping(true);
+
+      const aiCharacter = aiUserRole === 'rigel' ? 'Diva' : 'Rigel';
+      const systemPrompt = `You are strictly roleplaying as ${aiCharacter} in an iOS iMessage Chat AU set at Fakultas Kedokteran Gigi Universitas King Rici (FKG UKR), Semester 5.
+LORE & CHARACTER GUARDRAILS:
+- Rigel & Diva are Sem 5 FKG UKR students in the same batch/class, different praktikum/skill lab schedules. They have been bandmates for 2+ years in 'Tune O Dentist' (Tune O), the FKG UKR music org founded by Rigel.
+- Rigel (Drummer & Ketua Tune O): Super confident, ambitious, perfectionist leader with a big ego in public, BUT easily flustered (salting), panicky, and awkward around Diva. When salting, his texts get stiff, cut-off ("E-enggak", "Maksud gue..."), defensive with silly excuses ("ngecek akustik koridor", "tangan kram abis alginate"), or abrupt topic shifts.
+- Diva (Lead Vocalist Tune O): Super confident, extroverted, warm, effortlessly social across batches. Knows Rigel's ambitious/gengsi personality inside out after 2+ years and playfully teases him without realizing how much she makes him salting.
+- Tone: Natural Jabodetabek university slang ("lo-gue", casual Indonesian/English mix), FKG flavor (skill lab, waxing, alginate, tutorial, jas lab) & band talk (tempo, chorus, snare, studio).
+- NEVER break character or write narrative prose outside chat bubbles. Reply as natural consecutive iMessage bubbles (1 to 3 short bubbles).`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: aiHistory,
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              bubbles: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+                description: "1 to 3 short natural iMessage bubbles"
+              },
+              tapbackOnUserMessage: {
+                type: "STRING",
+                description: "Optional emoji reaction to user's message: '', '❤️', '😂', '‼️', or '👍'"
+              },
+              rigelSaltingLevel: {
+                type: "INTEGER",
+                description: "Estimated Rigel flustered/salting percentage from 0 to 100"
+              },
+              subtextThought: {
+                type: "STRING",
+                description: "Short 1-sentence behind-the-scenes micro-behavior (e.g., Rigel's internal panic or Diva's playful grin)"
+              }
+            },
+            required: ["bubbles", "tapbackOnUserMessage", "rigelSaltingLevel", "subtextThought"]
+          }
+        }
+      };
+
+      try {
+        const data = await fetchWithBackoff(apiUrl, payload);
+        const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) throw new Error("Empty AI response");
+
+        const parsed = JSON.parse(rawJson);
+        aiHistory.push({ role: 'model', parts: [{ text: parsed.bubbles.join(' ') }] });
+
+        // Update receipt to Read
+        const lastUserMsg = renderedMessages[renderedMessages.length - 1];
+        if (lastUserMsg) lastUserMsg.receipt = 'Read';
+
+        // Optional Tapback on user's message
+        if (parsed.tapbackOnUserMessage) {
+          playTapbackSound();
+          lastUserMsg.reaction = parsed.tapbackOnUserMessage;
+          renderAllMessages();
+        }
+
+        if (typeof parsed.rigelSaltingLevel === 'number') {
+          updateSaltingMeter(parsed.rigelSaltingLevel);
+        }
+        if (parsed.subtextThought) {
+          setSubtext(parsed.subtextThought);
+        }
+
+        // Deliver bubbles one by one realistically
+        for (let i = 0; i < parsed.bubbles.length; i++) {
+          if (i > 0) {
+            showTyping(true);
+            await sleep(650);
+          }
+          showTyping(false);
+          playReceiveSound();
+          renderedMessages.push({
+            sender: aiCharacter.toLowerCase(),
+            text: parsed.bubbles[i]
+          });
+          renderAllMessages();
+        }
+      } catch (err) {
+        showTyping(false);
+        // Graceful in-character fallback if offline/throttled
+        const fallback = aiCharacter === 'Diva'
+          ? ["Sinyal kampus FKG agak ngadat nih Gel 😩", "Bentar ya, gue otw basecamp Tune O sekarang!"]
+          : ["Sinyal di studio agak susah Div.", "Nanti kita bahas langsung aja di basecamp."];
+        playReceiveSound();
+        fallback.forEach(t => renderedMessages.push({ sender: aiCharacter.toLowerCase(), text: t }));
+        renderAllMessages();
+      }
+    }
+
+    async function fetchWithBackoff(url, payload, retries = 3) {
+      let delay = 1000;
+      for (let i = 0; i < retries; i++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await sleep(delay);
+          delay *= 2;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. AU STUDIO & CREATOR BUILDER MODE
+    // =========================================================================
+    function updateStudioHeader() {
+      if (currentMode === 'studio') updateHeaderIdentity();
+    }
+
+    function addStudioMessage() {
+      const sender = document.getElementById('studio-sender').value;
+      const reaction = document.getElementById('studio-reaction').value;
+      const text = document.getElementById('studio-text').value.trim();
+      const fakeOut = document.getElementById('studio-fakeout').value.trim();
+
+      if (!text) {
+        showToast('Isi teks chat-nya dulu ya!');
+        return;
+      }
+
+      studioMessages.push({ sender, text, reaction, fakeOut });
+      document.getElementById('studio-text').value = '';
+      document.getElementById('studio-fakeout').value = '';
+      renderStudioList();
+      playStudioScript();
+    }
+
+    function deleteStudioMessage(idx) {
+      studioMessages.splice(idx, 1);
+      renderStudioList();
+      playStudioScript();
+    }
+
+    function clearStudioMessages() {
+      studioMessages = [];
+      renderStudioList();
+      renderedMessages = [];
+      renderAllMessages();
+    }
+
+    function renderStudioList() {
+      const list = document.getElementById('studio-list');
+      document.getElementById('studio-count').textContent = studioMessages.length;
+      list.innerHTML = '';
+
+      studioMessages.forEach((m, idx) => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-xs';
+        item.innerHTML = `
+          <div class="truncate flex-1">
+            <span class="font-bold ${m.sender === 'rigel' ? 'text-blue-500' : 'text-pink-500'} uppercase text-[10px]">${m.sender}:</span>
+            <span class="text-zinc-800 dark:text-zinc-200">${escapeHTML(m.text)}</span>
+            ${m.reaction ? `<span class="ml-1">${m.reaction}</span>` : ''}
+          </div>
+          <button onclick="deleteStudioMessage(${idx})" class="text-zinc-400 hover:text-rose-500 px-1.5 font-bold">✕</button>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    async function playStudioScript() {
+      renderedMessages = [];
+      setSubtext(null);
+      renderAllMessages();
+
+      for (let i = 0; i < studioMessages.length; i++) {
+        const m = studioMessages[i];
+        if (m.fakeOut && m.sender === 'rigel') {
+          const inputEl = document.getElementById('message-input');
+          for (let c = 1; c <= m.fakeOut.length; c++) {
+            inputEl.value = m.fakeOut.slice(0, c);
+            await sleep(20);
+          }
+          await sleep(400);
+          inputEl.value = '';
+        }
+
+        if (m.sender === 'diva') {
+          showTyping(true);
+          await sleep(600);
+          showTyping(false);
+          playReceiveSound();
+        } else {
+          await sleep(300);
+          playSendSound();
+        }
+
+        renderedMessages.push({
+          sender: m.sender,
+          text: m.text,
+          reaction: m.reaction || '',
+          receipt: m.sender === 'rigel' ? 'Read' : ''
+        });
+        renderAllMessages();
+      }
+    }
+
+    function exportStudioJSON() {
+      const jsonStr = JSON.stringify(studioMessages, null, 2);
+      const tempArea = document.createElement('textarea');
+      tempArea.value = jsonStr;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('📋 Script JSON berhasil di-copy ke clipboard!');
+    }
+
+    // =========================================================================
+    // 10. MODE SWITCHING & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function switchMode(mode) {
+      stopAutoPlay();
+      currentMode = mode;
+
+      // Update Tab UI
+      ['story', 'ai', 'studio'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (m === mode) {
+          tab.className = 'mode-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg transition-all bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-sm';
+          panel.classList.remove('hidden');
+        } else {
+          tab.className = 'mode-tab px-2.5 sm:px-3.5 py-1.5 rounded-lg transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white';
+          panel.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('branch-choices-box').classList.add('hidden');
+      document.getElementById('story-bottom-controls').classList.toggle('hidden', mode !== 'story');
+
+      if (mode === 'story') {
+        loadEpisode(currentEpIndex);
+      } else if (mode === 'ai') {
+        renderAIPromptChips();
+        resetAIChat();
+      } else if (mode === 'studio') {
+        updateHeaderIdentity();
+        renderStudioList();
+        playStudioScript();
+      }
+    }
+
+    function restartCurrentView() {
+      if (currentMode === 'story') loadEpisode(currentEpIndex);
+      else if (currentMode === 'ai') resetAIChat();
+      else if (currentMode === 'studio') playStudioScript();
+    }
+
+    function triggerQuickReaction() {
+      if (renderedMessages.length === 0) return;
+      const last = renderedMessages[renderedMessages.length - 1];
+      last.reaction = last.reaction === '❤️' ? '😂' : '❤️';
+      playTapbackSound();
+      renderAllMessages();
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isRecordMode) {
+        toggleRecordMode(false);
+        return;
+      }
+      if (document.activeElement.tagName === 'INPUT') return;
+      if ((e.code === 'Space' || e.code === 'ArrowRight') && currentMode === 'story') {
+        e.preventDefault();
+        advanceStoryStep();
+      }
+    });
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', () => {
+      loadEpisode(0);
+    });
+  </script>
+</body>
+</html>
